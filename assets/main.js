@@ -72,9 +72,9 @@
     return null;
   }
 
-  /* ---- ~/posts: write-ups. the words live on jake.center ---- */
+  /* ---- ~/posts: write-ups. the words live on husenet.app ---- */
   var MEDIUM = "medium.com/@husenet";
-  var SITE = "jake.center";
+  var SITE = "husenet.app";
   var posts = [
     {
       name: "cve-2026-49950-xinference",
@@ -122,8 +122,8 @@
     '  <span class="kw">ls</span>            list projects',
     '  <span class="kw">posts</span>         list write-ups',
     '  <span class="kw">cat</span> &lt;name&gt;    show a project or write-up',
-    '  <span class="kw">open</span> &lt;name&gt;   open it (github / jake.center)',
-    '  <span class="kw">site</span>          jake.center',
+    '  <span class="kw">open</span> &lt;name&gt;   open it (github / husenet.app)',
+    '  <span class="kw">site</span>          husenet.app',
     '  <span class="kw">github</span>        my github profile',
     '  <span class="kw">medium</span>        my write-ups on medium',
     '  <span class="kw">clear</span>         clear the screen',
