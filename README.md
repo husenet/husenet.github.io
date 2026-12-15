@@ -8,9 +8,12 @@ completion.
 
 Live: https://husenet.github.io
 
+My main site is [husenet.app](https://husenet.app). The write-ups live there,
+and `site` in the terminal opens it.
+
 ## Commands
 
-`ls` `posts` `cat <name>` `open <name>` `github` `medium` `whoami` `banner` `clear` `help`
+`ls` `posts` `cat <name>` `open <name>` `site` `github` `medium` `whoami` `banner` `clear` `help`
 
 (plus a couple you'll have to find)
 
