@@ -50,7 +50,9 @@
         "web security scanner.",
         "http security-header / cookie / cors / disclosure audit,",
         "csp + hsts analysis, http-method probing, dns recon, and",
-        "nmap service + vulners (cve) scans. selectable by flag,",
+        "nmap service + vulners (cve) scans. selectable by flag.",
+        "runs behind a login with a cookie, token or header, --rate",
+        "to slow it down, --json for pipelines.",
         "report-friendly output. single static binary, rustls tls."
       ]
     },
@@ -61,8 +63,9 @@
       url: "github.com/husenet/promptstrike",
       desc: [
         "llm red-teaming toolkit. probes llm apps for prompt injection,",
-        "jailbreaks, system-prompt leakage, and data disclosure, mapped",
-        "to the OWASP LLM Top 10. zero dependencies, runs offline."
+        "jailbreaks, system-prompt leakage, data disclosure, and insecure",
+        "output handling, mapped to the OWASP LLM Top 10.",
+        "zero dependencies, runs offline. exit codes and --json for ci."
       ]
     }
   ];
@@ -75,6 +78,7 @@
   /* ---- ~/posts: write-ups. the words live on husenet.app ---- */
   var MEDIUM = "medium.com/@husenet";
   var SITE = "husenet.app";
+  var BLOG = SITE + "/blog";
   var posts = [
     {
       name: "cve-2026-49950-xinference",
@@ -86,11 +90,11 @@
         "security advisory for CVE-2026-49950. It's an unauthenticated remote code",
         "execution bug rated 9.3 (Critical) under CVSS v4."
       ],
-      url: SITE + "/blog/cve-2026-49950-xinference"
+      url: BLOG + "/cve-2026-49950-xinference"
     },
     /* newest first. publishing = add an entry here, commit, done.
     {
-      name: "short-slug",   <- don't reuse a project name, cat checks projects first
+      name: "short-slug",   <- same slug as husenet.app. don't reuse a project or tool name
       date: "2026-07-20",
       title: "post title, lowercase",
       hook: "one line for the listing",
@@ -98,7 +102,7 @@
         "first few lines of the post, verbatim,",
         "enough to make you want the rest."
       ],
-      url: MEDIUM + "/the-slug-medium-gives-you"
+      url: BLOG + "/short-slug"
     },
     */
   ];
@@ -107,6 +111,53 @@
     for (var i = 0; i < posts.length; i++) if (posts[i].name === n) return posts[i];
     return null;
   }
+
+  /* ---- ~/tools: they run in the browser on husenet.app/tools ---- */
+  var tools = [
+    {
+      name: "headers",
+      short: "http response headers",
+      desc: [
+        "paste response headers from burp, curl or devtools and get",
+        "findings for hsts, csp, framing, cookies, cors and version",
+        "banners."
+      ],
+      url: SITE + "/tools/headers"
+    },
+    {
+      name: "jwt",
+      short: "decode and test jwts",
+      desc: [
+        "decode a token, see which claims and headers are worth testing,",
+        "check hmac secrets against a wordlist, and make test tokens."
+      ],
+      url: SITE + "/tools/jwt"
+    },
+    {
+      name: "transcode",
+      short: "encode, decode, hash",
+      desc: [
+        "base64, url, html, hex and escape encoding, md5 to sha-512 and",
+        "ntlm hashes, and a hash identifier that gives the hashcat mode."
+      ],
+      url: SITE + "/tools/transcode"
+    }
+  ];
+  function findTool(n) {
+    n = (n || "").replace(/\/$/, "").toLowerCase();
+    for (var i = 0; i < tools.length; i++) if (tools[i].name === n) return tools[i];
+    return null;
+  }
+
+  /* short version of husenet.app/about */
+  var about = [
+    "penetration tester with a computer science background. mostly web",
+    "app and api testing, plus active directory, cloud and llm security.",
+    "i also build open source security tools.",
+    "",
+    '<span class="dim">focus</span>   web app &amp; api, internal network &amp; ad, cloud, llm security',
+    '<span class="dim">certs</span>   hack the box cwes, comptia security+, pentest+, cnvp'
+  ];
 
   var banner = [
     "     ██╗ █████╗ ██╗  ██╗███████╗",
@@ -121,11 +172,14 @@
     "available commands:",
     '  <span class="kw">ls</span>            list projects',
     '  <span class="kw">posts</span>         list write-ups',
-    '  <span class="kw">cat</span> &lt;name&gt;    show a project or write-up',
+    '  <span class="kw">tools</span>         list browser tools',
+    '  <span class="kw">cat</span> &lt;name&gt;    show a project, write-up or tool',
     '  <span class="kw">open</span> &lt;name&gt;   open it (github / husenet.app)',
+    '  <span class="kw">about</span>         who i am',
+    '  <span class="kw">contact</span>       send me a message',
     '  <span class="kw">site</span>          husenet.app',
     '  <span class="kw">github</span>        my github profile',
-    '  <span class="kw">medium</span>        my write-ups on medium',
+    '  <span class="kw">medium</span>        older write-ups on medium',
     '  <span class="kw">clear</span>         clear the screen',
     '  <span class="kw">help</span>          this list',
     "",
@@ -153,16 +207,33 @@
       write('<span class="dim">~/posts</span>');
       write("");
       if (!posts.length) {
-        write("nothing here yet. when there is, it'll be on " + link(MEDIUM) + ".", "dim");
+        write("nothing here yet. when there is, it'll be on " + link(BLOG) + ".", "dim");
         return;
       }
       posts.forEach(function (p) {
         write('<span class="dim">' + p.date + "</span>  " + cmdlink(esc(p.name) + "/", "cat " + p.name));
         write('            <span class="dim">' + esc(p.hook) + "</span>");
       });
+      write("");
+      write("all of them  " + link(BLOG));
+    },
+    tools: function () {
+      write('<span class="dim">~/tools</span>');
+      write("");
+      tools.forEach(function (t) {
+        write(cmdlink(pad(t.name + "/", 16), "cat " + t.name) + '<span class="dim">' + t.short + "</span>");
+      });
+      write("");
+      write('<span class="dim">these run in your browser, nothing you paste leaves the page.</span>');
+      write("all of them  " + link(SITE + "/tools"));
+    },
+    about: function () {
+      writeLines(about, "out");
+      write("");
+      write("  more  " + link(SITE + "/about"));
     },
     cat: function (a) {
-      if (!a[0]) { write("usage: cat &lt;name&gt;  (try " + cmdlink("ls", "ls") + " or " + cmdlink("posts", "posts") + ")", "err"); return; }
+      if (!a[0]) { write("usage: cat &lt;name&gt;  (try " + cmdlink("ls", "ls") + ", " + cmdlink("posts", "posts") + " or " + cmdlink("tools", "tools") + ")", "err"); return; }
       var p = findProject(a[0]);
       if (p) {
         write('<span class="kw">' + p.name + "/</span>   [" + p.lang + "]");
@@ -181,10 +252,19 @@
         write("  read the rest  " + link(w.url));
         return;
       }
-      write("cat: " + esc(a[0]) + ": no such file or directory. " + cmdlink("ls", "ls") + " or " + cmdlink("posts", "posts") + " to list.", "err");
+      var t = findTool(a[0]);
+      if (t) {
+        write('<span class="kw">' + t.name + "/</span>   [browser]");
+        write("");
+        writeLines(t.desc, "out");
+        write("");
+        write("  open  " + link(t.url));
+        return;
+      }
+      write("cat: " + esc(a[0]) + ": no such file or directory. " + cmdlink("ls", "ls") + ", " + cmdlink("posts", "posts") + " or " + cmdlink("tools", "tools") + " to list.", "err");
     },
     open: function (a) {
-      var p = findProject(a[0]) || findPost(a[0]);
+      var p = findProject(a[0]) || findPost(a[0]) || findTool(a[0]);
       if (!p) { write("open: " + esc(a[0] || "") + ": no such thing.", "err"); return; }
       window.open("https://" + p.url, "_blank", "noopener");
       write("opening " + link(p.url) + " ...");
@@ -197,18 +277,22 @@
       window.open("https://" + SITE, "_blank", "noopener");
       write("opening " + link(SITE) + " ...");
     },
+    contact: function () {
+      window.open("https://" + SITE + "/contact", "_blank", "noopener");
+      write("opening " + link(SITE + "/contact") + " ...");
+    },
     medium: function () {
       window.open("https://" + MEDIUM, "_blank", "noopener");
       write("opening " + link(MEDIUM) + " ...");
     },
-    whoami: function () { write("husenet"); },
+    whoami: function () { write("husenet, penetration tester"); },
     banner: function () { write('<pre class="banner">' + esc(banner.join("\n")) + "</pre>"); },
     clear: function () { output.innerHTML = ""; },
     sudo: function () { write("user is not in the sudoers file. this incident will be reported.", "err"); },
     exit: function () { write("you can log out, but the shell stays open. (it's a website.)", "dim"); }
   };
 
-  var ALIASES = { "?": "help", "ll": "ls", "cls": "clear", "man": "help", "projects": "ls", "cd": "cat", "blog": "posts", "writeups": "posts", "articles": "posts" };
+  var ALIASES = { "?": "help", "ll": "ls", "cls": "clear", "man": "help", "projects": "ls", "cd": "cat", "blog": "posts", "writeups": "posts", "articles": "posts", "bio": "about", "email": "contact" };
 
   function run(raw) {
     printCommand(raw);
@@ -272,14 +356,15 @@
     }, 45);
   }
 
-  /* #posts or #some-name jumps straight there. this is what i link from elsewhere. */
+  /* #posts, #tools, #about or #some-name jumps straight there. this is what i link from elsewhere. */
   function deepLink() {
     var h;
     try { h = decodeURIComponent((location.hash || "").replace(/^#\/?/, "")).toLowerCase(); }
     catch (e) { return; }
     if (!h) return;
     if (h === "posts" || h === "blog") autoType("posts");
-    else if (findPost(h) || findProject(h)) autoType("cat " + h);
+    else if (h === "tools" || h === "about") autoType(h);
+    else if (findPost(h) || findProject(h) || findTool(h)) autoType("cat " + h);
   }
   window.addEventListener("hashchange", deepLink);
 
@@ -321,7 +406,7 @@
   function complete() {
     var v = input.value.trim();
     if (!v) return;
-    var names = projects.concat(posts).map(function (p) { return p.name; });
+    var names = projects.concat(posts, tools).map(function (p) { return p.name; });
     var pool = Object.keys(commands).concat(names);
     if (v.indexOf(" ") >= 0) {
       var bits = v.split(/\s+/);
@@ -357,6 +442,7 @@
   write('<pre class="banner">' + esc(banner.join("\n")) + "</pre>");
   write('<span class="dim">husenet</span>');
   write("site: " + link(SITE));
+  write("more: " + cmdlink("tools", "tools") + "  " + cmdlink("about", "about") + "  " + cmdlink("contact", "contact"));
   write("");
   commands.ls();
   write("");

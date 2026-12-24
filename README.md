@@ -8,17 +8,17 @@ completion.
 
 Live: https://husenet.github.io
 
-My main site is [husenet.app](https://husenet.app). The write-ups live there,
-and `site` in the terminal opens it.
+My main site is [husenet.app](https://husenet.app). The write-ups, browser
+tools and contact form live there, and `site` in the terminal opens it.
 
 ## Commands
 
-`ls` `posts` `cat <name>` `open <name>` `site` `github` `medium` `whoami` `banner` `clear` `help`
+`ls` `posts` `tools` `cat <name>` `open <name>` `about` `contact` `site` `github` `medium` `whoami` `banner` `clear` `help`
 
 (plus a couple you'll have to find)
 
-Deep links: `/#posts` lists the write-ups, `/#some-name` opens a project
-or post directly. Handy for linking from elsewhere.
+Deep links: `/#posts`, `/#tools` and `/#about` run that command, `/#some-name`
+opens a project, post or tool directly. Handy for linking from elsewhere.
 
 ## Layout
 
