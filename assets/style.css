@@ -94,6 +94,7 @@ a.link:hover { background: var(--amber); color: #1a1206; border-color: transpare
 
 .line { white-space: pre-wrap; word-break: break-word; }
 .line + .line { margin-top: 0; }
+.line:empty { min-height: 1.55em; }
 .out { color: var(--amber); }
 .dim { color: var(--amber-dim); }
 .err { color: var(--err); }
